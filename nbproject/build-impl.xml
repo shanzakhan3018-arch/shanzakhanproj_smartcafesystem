@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="CafeManagementSystemGUI-impl" basedir="..">
+    <property file="nbproject/private/private.properties"/>
+    <property file="nbproject/project.properties"/>
+
+    <target name="-pre-init"/>
+    <target name="-post-init"/>
+    <target name="-pre-compile"/>
+    <target name="-post-compile"/>
+    <target name="-pre-jar"/>
+    <target name="-post-jar"/>
+    <target name="-pre-clean"/>
+    <target name="-post-clean"/>
+
+    <target name="init" depends="-pre-init,-post-init">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${build.test.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="init,-pre-compile"
+            description="Compile the project source code">
+        <javac srcdir="${src.dir}"
+               destdir="${build.classes.dir}"
+               source="${javac.source}"
+               target="${javac.target}"
+               encoding="${source.encoding}"
+               includeantruntime="false"
+               debug="true"/>
+        <antcall target="-post-compile"/>
+    </target>
+
+    <target name="compile-test" depends="compile"
+            description="Compile test source code if present">
+        <javac srcdir="${test.src.dir}"
+               destdir="${build.test.classes.dir}"
+               source="${javac.source}"
+               target="${javac.target}"
+               encoding="${source.encoding}"
+               classpath="${build.classes.dir}"
+               includeantruntime="false"
+               debug="true"/>
+    </target>
+
+    <target name="test" depends="compile-test" description="Run project tests">
+        <echo message="No automated tests are included in this project."/>
+    </target>
+
+    <target name="jar" depends="compile,-pre-jar"
+            description="Build the distributable JAR file">
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+                <attribute name="Implementation-Title" value="${application.title}"/>
+                <attribute name="Implementation-Vendor" value="${application.vendor}"/>
+            </manifest>
+        </jar>
+        <antcall target="-post-jar"/>
+    </target>
+
+    <target name="run" depends="compile" description="Run the Cafe Management System">
+        <java classname="${main.class}" fork="true" failonerror="true">
+            <classpath>
+                <pathelement location="${build.classes.dir}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <target name="debug" depends="compile" description="Debug the Cafe Management System">
+        <java classname="${main.class}" fork="true" failonerror="true">
+            <classpath>
+                <pathelement location="${build.classes.dir}"/>
+            </classpath>
+            <jvmarg value="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005"/>
+        </java>
+    </target>
+
+    <target name="clean" depends="-pre-clean" description="Clean build outputs">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+        <antcall target="-post-clean"/>
+    </target>
+
+    <target name="default" depends="jar" description="Build the project"/>
+</project>
